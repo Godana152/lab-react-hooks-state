@@ -1,3 +1,9 @@
 /* TODO (optional): Define styles for dark mode */
 
+.dark-mode{
+color:rgb(28, 162, 224);
+background-color: black;
+}
+
+
 /* TODO (optional): Ensure text and background colors adjust for dark mode */
