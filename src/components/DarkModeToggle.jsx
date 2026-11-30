@@ -1,5 +1,6 @@
 import React from 'react'
-import {useState} from 'react'
+import  styles from '../styles/DarkMode.module.css'
+
 
 const DarkModeToggle = ({theme,toggleTheme}) => {
   // TODO: Implement dark mode toggle logic

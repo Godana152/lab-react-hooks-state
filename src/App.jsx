@@ -2,7 +2,8 @@ import React, { useState } from 'react'
 import ProductList from './components/ProductList'
 import DarkModeToggle from './components/DarkModeToggle'
 import Cart from './components/Cart'
-// import 'App.css'
+import  { sampleProducts } from './components/ProductList'
+
 
 const App = () => {
   // TODO: Implement state for dark mode toggle
@@ -16,13 +17,31 @@ const App = () => {
   const[items,setItems]= useState([])
 
   function addNewItem(product){
-    setItems((prevItem)=>[...items,product])
+    setItems((prevItems)=>{
+      const existing = prevItems.find((item)=> item.id === product.id);
+
+      if(existing){
+        return prevItems.map((item)=>item.id === product.id
+        ?{...item,quantity:item.quantity+1}
+      : item)
+      }
+
+
+      return [...prevItems,{...product, quantity: 1}]})
+
   }
 
+
   // TODO: Implement state for category filtering
+  const[category,setCategory]=useState("all")
+  function filterCategory(e){
+    setCategory(e.target.value)
+  }
+
+  const filteredProducts = category === "all" ? sampleProducts: sampleProducts.filter((product)=>product.category === category)
 
   return (
-    <div className={theme ?"light-mode": "dark-mode"}>
+    <div className={theme==="dark" ?"dark-mode": "light-mode"}>
    
       <h1>🛒 Shopping App</h1>
      <p>
@@ -36,14 +55,17 @@ const App = () => {
       toggleTheme={toggleTheme}/>
 
       {/* TODO: Implement category filter dropdown */}
+      
       <label>Filter by Category: </label>
-      <select>
+      <select value={category} onChange={filterCategory}>
         <option value="all">All</option>
         <option value="Fruits">Fruits</option>
         <option value="Dairy">Dairy</option>
       </select>
 
-      <ProductList addToCart ={addNewItem} />
+      <ProductList 
+      products={filteredProducts}
+      addToCart ={addNewItem} />
 
       {/* TODO: Implement and render Cart component */}
       <Cart items={items}/>
